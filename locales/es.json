@@ -1203,5 +1203,8 @@
   "撤销时有文件进不了回收站，没有删除，可以手动删除。": "Al deshacer, un archivo no pudo ir a la Papelera de reciclaje y no se eliminó. Puedes eliminarlo tú mismo.",
   "名称没有改：新名称改了扩展名，需要在名称框里按 Enter 确认。": "El nombre no se cambió: el nuevo nombre cambia la extensión, y eso hay que confirmarlo con Intro en el cuadro del nombre.",
   "{0} 个图标放不下，点击把它们放进新栅栏": "{0} iconos no caben. Haz clic para ponerlos en un grupo nuevo",
-  "说明": "Más información"
+  "说明": "Más información",
+  "项目右键使用系统菜单": "Usar el menú del sistema al hacer clic derecho en un elemento",
+  "打开后，在栅栏里右键图标只显示 Windows 自己的菜单，没有“移动到栅栏”“移出栅栏”“以后把这类文件都放到这里”这些项。Windows 的菜单建不起来时（例如某个菜单扩展出错后），仍然显示 PecoFence 的菜单": "Activado, al hacer clic derecho en un elemento de una valla solo se ve el menú de Windows, sin «Mover a la valla», «Sacar de la valla» ni «A partir de ahora, poner aquí los archivos de este tipo». Si Windows no puede crear su menú aquí (por ejemplo, tras fallar una extensión de menú), se muestra el menú de PecoFence.",
+  "搜索别名\u0004右键|右键菜单|上下文菜单|系统菜单|原生菜单|Explorer|context menu": "clic derecho|menú contextual|menú del sistema|menú nativo|Explorer|context menu"
 }

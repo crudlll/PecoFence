@@ -1203,5 +1203,8 @@
   "撤销时有文件进不了回收站，没有删除，可以手动删除。": "Ao desfazer, um arquivo não pôde ir para a Lixeira e não foi excluído. Você pode excluí-lo manualmente.",
   "名称没有改：新名称改了扩展名，需要在名称框里按 Enter 确认。": "O nome não foi alterado: o novo nome muda a extensão, e isso precisa ser confirmado com Enter na caixa do nome.",
   "{0} 个图标放不下，点击把它们放进新栅栏": "{0} ícones não cabem. Clique para colocá-los em um novo grupo",
-  "说明": "Mais informações"
+  "说明": "Mais informações",
+  "项目右键使用系统菜单": "Usar o menu do sistema ao clicar com o botão direito em um item",
+  "打开后，在栅栏里右键图标只显示 Windows 自己的菜单，没有“移动到栅栏”“移出栅栏”“以后把这类文件都放到这里”这些项。Windows 的菜单建不起来时（例如某个菜单扩展出错后），仍然显示 PecoFence 的菜单": "Ativado, clicar com o botão direito em um item de uma cerca mostra apenas o menu do Windows, sem «Mover para a cerca», «Tirar da cerca» nem «Daqui em diante, colocar arquivos deste tipo aqui». Quando o Windows não consegue montar o menu aqui (por exemplo, após uma extensão de menu falhar), o menu do PecoFence aparece.",
+  "搜索别名\u0004右键|右键菜单|上下文菜单|系统菜单|原生菜单|Explorer|context menu": "botão direito|menu de contexto|menu do sistema|menu nativo|Explorer|context menu"
 }

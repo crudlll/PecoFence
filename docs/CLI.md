@@ -341,6 +341,12 @@ that opens; on Windows 10, under a high-contrast theme and with the environment 
 `PECOFENCE_CLASSIC_MENUS` set the menus are compact whatever it says; default compact; 0.5.4 had
 windows11 as the default and saved it into every configuration, so a configuration that 0.5.4
 saved with windows11 is read as compact once, see docs/UPGRADING.md),
+`itemMenuSystem` (「项目右键使用系统菜单」: `true` shows Explorer's own menu alone when an item in a
+fence is right-clicked, with nothing of PecoFence's added and nothing of Windows' taken away; the
+move-to-fence, move-out and file-type-rule entries are then reachable only from the fence menu and
+the CLI; when Windows cannot build its menu (after a crash in a menu extension, until the tray
+menu's 「恢复右键菜单里的 Windows 菜单项」, or when no shell menu is available) the merged menu
+shows instead; default false, the merged menu),
 `idleOpacity` (「闲置时的不透明度」: the strength a fence fades to while the pointer is not over it and
 nothing is being done in it, 0.1 to 1; 1 = fences never fade, the default; the settings page offers 1,
 0.7, 0.45 and 0.25),

@@ -792,6 +792,8 @@ impl App {
         // The parts of the build, for the log: each is the time since `started` at its end.
         let paths_done = started.elapsed();
         let _loads = pecofence_platform::shell_menu::LoadWatch::new("ItemMenu");
+        // 项目右键使用系统菜单: Explorer's menu alone, nothing of ours (see `item_menu_system`).
+        let system_only = self.state.config.settings.item_menu_system;
         // Not after a crash in a menu extension, until the tray menu turns it back on.
         let mut shell_menu = if self.windows_menu_off() {
             tracing::info!("item menu: the Windows part is off");
@@ -814,12 +816,14 @@ impl App {
                     shell_items = n;
                     populated = true;
                     // Explorer's own 打开 / 删除 (and 重命名 where it adds one, 清空回收站 for
-                    // the bin) duplicate ours.
-                    sm.remove_verbs(menu.handle(), &["open", "delete", "rename", "empty"]);
-                    // Our 以管理员身份运行 above stands for Explorer's own, which would be the
-                    // same entry a second time (taken away only when ours is there).
-                    if admin {
-                        sm.remove_verbs(menu.handle(), &["runas"]);
+                    // the bin) duplicate ours. Nothing is taken away when its menu stands alone.
+                    if !system_only {
+                        sm.remove_verbs(menu.handle(), &["open", "delete", "rename", "empty"]);
+                        // Our 以管理员身份运行 above stands for Explorer's own, which would be the
+                        // same entry a second time (taken away only when ours is there).
+                        if admin {
+                            sm.remove_verbs(menu.handle(), &["runas"]);
+                        }
                     }
                     let verbs = sm.verbs(menu.handle());
                     target_location = verbs
@@ -829,6 +833,22 @@ impl App {
                 }
                 Err(e) => tracing::warn!(error = %e, "shell context menu unavailable"),
             }
+        }
+        // 项目右键使用系统菜单: Windows' menu alone, as Explorer shows it. Nothing of ours goes
+        // in, and the menu is already whole (its items sit at 0..n). A menu Windows cannot build
+        // here (`windows_menu_off` after a crash in an extension, or no shell menu at all), or
+        // one it filled with nothing, falls through to the merged menu below rather than leave a
+        // right-click with nothing.
+        if system_only && shell_items > 0 {
+            // Only separators at the ends and doubled ones go: the entries are Windows' own.
+            menu.tidy_separators();
+            tracing::info!(
+                items = items.len(),
+                shell_ids = shell_items,
+                ms = started.elapsed().as_millis() as u64,
+                "item menu built: Windows' menu alone (itemMenuSystem)"
+            );
+            return (menu, shell_menu, paths);
         }
         let verbs_done = started.elapsed();
         menu.insert_from(0);

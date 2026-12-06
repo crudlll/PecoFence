@@ -1203,5 +1203,8 @@
   "撤销时有文件进不了回收站，没有删除，可以手动删除。": "Annullando, un file non poteva andare nel Cestino e non è stato eliminato. Puoi eliminarlo tu stesso.",
   "名称没有改：新名称改了扩展名，需要在名称框里按 Enter 确认。": "Il nome non è stato cambiato: il nuovo nome cambia l'estensione, e questo va confermato con Invio nella casella del nome.",
   "{0} 个图标放不下，点击把它们放进新栅栏": "{0} icone non ci stanno. Fai clic per metterle in un nuovo riquadro",
-  "说明": "Ulteriori informazioni"
+  "说明": "Ulteriori informazioni",
+  "项目右键使用系统菜单": "Usa il menu di sistema col clic destro su un elemento",
+  "打开后，在栅栏里右键图标只显示 Windows 自己的菜单，没有“移动到栅栏”“移出栅栏”“以后把这类文件都放到这里”这些项。Windows 的菜单建不起来时（例如某个菜单扩展出错后），仍然显示 PecoFence 的菜单": "Attivo, il clic destro su un elemento di una recinzione mostra solo il menu di Windows, senza «Sposta nella recinzione», «Togli dalla recinzione» né «Da ora in poi metti qui i file di questo tipo». Se Windows non riesce a costruire qui il suo menu (per esempio dopo un errore di un’estensione di menu), compare il menu di PecoFence.",
+  "搜索别名\u0004右键|右键菜单|上下文菜单|系统菜单|原生菜单|Explorer|context menu": "clic destro|menu contestuale|menu di sistema|menu nativo|Explorer|context menu"
 }

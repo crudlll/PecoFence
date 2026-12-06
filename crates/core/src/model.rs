@@ -222,6 +222,13 @@ pub struct Settings {
     /// `compact`, once.
     #[serde(default)]
     pub menu_style: MenuStyle,
+    /// 项目右键使用系统菜单: right-clicking an item in a fence shows Explorer's own menu for it
+    /// and nothing of PecoFence's (打开, 移动到栅栏, 移出栅栏, 属性 …). Off (the default) merges
+    /// Windows' entries into PecoFence's menu. A menu Windows cannot build here (no shell
+    /// menu, or the crash guard `windows_menu_off`) falls back to that merged menu, so a
+    /// right-click never shows nothing.
+    #[serde(default)]
+    pub item_menu_system: bool,
     /// Whole-fence opacity while idle (0.1..1); 1 disables hover fading.
     #[serde(
         default = "default_idle_opacity",
@@ -582,6 +589,7 @@ impl Default for Settings {
             theme: ThemeSetting::FollowWindowsMode,
             menu_color: MenuColor::FollowMode,
             menu_style: MenuStyle::Compact,
+            item_menu_system: false,
             idle_opacity: 1.0,
             theme_style: ThemeStyle::Fluent,
             custom_theme: None,
